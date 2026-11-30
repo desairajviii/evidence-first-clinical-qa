@@ -1,0 +1,6 @@
+item_id,round,A1,A2,B1,B2,B3,B4,B5,Clean,primary_label,aashna_condition
+E01,experiment,0,0,1,0,0,0,0,0,B1,B1
+E02,experiment,0,0,0,0,1,0,1,0,B5,B3
+E03,experiment,0,0,0,0,0,1,0,0,B4,B4
+E04,experiment,0,0,0,0,0,0,1,0,B5,B5
+E05,experiment,0,0,0,1,0,0,0,0,B2,B2
