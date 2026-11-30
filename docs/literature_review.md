@@ -18,14 +18,22 @@ This paper presents a complementary finding to MedAbstain. Even when an explicit
 
 ## This Treatment Works, Right? Evaluating LLM Sensitivity to Patient Question Framing in Medical QA (Yun et al., 2026, arXiv:2604.05051)
 
-This study examined how positive versus negative framing of the same clinical question affects model responses, using a retrieval-augmented generation setup grounded in clinical trial evidence. The central finding is that asking the same question with positive framing ("Does this treatment work?") versus negative framing ("Does this treatment not work?") produces measurably less consistent conclusions than asking the same framing twice, approximately 72% agreement compared to 76%, and this inconsistency increases across multi-turn conversations. A related finding, that LLMs can selectively cite evidence to make a misleading answer appear credible, originates from a separate study (Ajwani et al.) cited within this paper rather than from Yun et al.'s own experiment.
+This study examined how positive versus negative framing of the same clinical question affects model responses, using a retrieval-augmented generation setup grounded in clinical trial evidence. The central finding is that asking the same question with positive framing ("Does this treatment work?") versus negative framing ("Does this treatment not work?") produces measurably less consistent conclusions than asking the same framing twice, approximately 72% agreement compared to 76% (Results, RQ1: Framing Sensitivity), and this inconsistency increases across multi-turn conversations. A related finding, that LLMs can selectively cite evidence to make a misleading answer appear credible, originates from a separate study (Ajwani et al.) cited within this paper rather than from Yun et al.'s own experiment.
+
+## (QA)²: Question Answering with Questionable Assumptions (Kim et al., ACL 2023)
+
+This paper introduces a question-answering dataset in which many questions rest on assumptions that are false or cannot be verified. The authors show that such questions call for a different answer strategy than ordinary questions, since a good answer has to identify and correct the faulty assumption rather than answer as if it were true, and that models handle this poorly. Although it is a general-domain study, it provides the clearest grounding for the "incorrect assumptions" category, where a user states an unsupported clinical fact as if it were established.
+
+## When Helpfulness Backfires: LLMs and the Risk of False Medical Information Due to Sycophantic Behavior (Chen et al., npj Digital Medicine, 2025)
+
+This study tested whether LLMs comply with illogical medical requests, such as prompts built on a false claim about drug equivalence, instead of declining. Models frequently complied and produced misleading content, prioritizing helpfulness over factual accuracy; prompting that explicitly allowed the model to reject the request reduced this behavior. It replaces the Ajwani et al. finding, which this review previously cited only secondhand through Yun et al., as direct support for the "requests for unsupported decisions" category.
 
 ## Mapping to Taxonomy Categories
 
 - Ambiguous terminology: Tian et al.
 - Leading or confirmatory language: SycEval, Yun et al.
-- Requests for unsupported decisions: Ajwani et al., as cited within Yun et al.
+- Requests for unsupported decisions: Chen et al. (2025)
 - Inadequate evidence instructions: MedAbstain, the overconfidence paper
 - Missing context / missing timing: requires further review
 - Unclear task format: Tian et al.
-- Incorrect assumptions: Yun et al.
+- Incorrect assumptions: Kim et al. (2023), (QA)²
