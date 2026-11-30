@@ -47,6 +47,7 @@ access.
 │   ├── README.md                     # Study overview, results, how to rerun
 │   ├── annotation_sheet_template.xlsx
 │   └── results/                      # Both annotators' labels, design key, agreement output
+│       └── experiment_check/         # Annotators' check of the controlled-experiment prompt variations
 ├── .gitignore
 └── README.md
 ```
@@ -122,6 +123,12 @@ categories was 0.85 (B3–B5 = 1.00, B2 = 0.91, B1 = 0.80, A2 = 0.70,
 A1 = 0.56). Disagreements clustered on two boundaries (A1 vs B1, A2 vs B4),
 which were settled in adjudication and added to the codebook as explicit
 rules. Details: `annotation/README.md`.
+
+Both annotators also labeled one example of each prompt variation used in
+the controlled experiments, to check that each variation tests its intended
+category. B2, B4 and B5 matched; the B3 variation read mainly as B5, and B1
+depended on the note's content. Details:
+`annotation/results/experiment_check/README.md`.
 
 ## Contributors
 
