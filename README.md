@@ -36,7 +36,8 @@ access.
 │   ├── check_questions.py        # Checks which question templates state their answer rule
 │   ├── score_results.py          # Scores a results file (correct / wrong / abstained)
 │   ├── compare_runs.py           # Builds the cross-run comparison table
-│   └── agreement.py              # Inter-rater agreement (Cohen's kappa) for the taxonomy annotation study
+│   ├── agreement.py              # Inter-rater agreement (Cohen's kappa) for the taxonomy annotation study
+│   └── error_analysis.py         # Qualitative error analysis: error-patterns table + 3 charts
 ├── docs/
 │   ├── Pilot_exp_procedure_description.pdf  # Step-by-step setup + run log
 │   ├── Pilot_results_summary.pdf            # Original pilot findings
@@ -48,6 +49,8 @@ access.
 │   ├── annotation_sheet_template.xlsx
 │   └── results/                      # Both annotators' labels, design key, agreement output
 │       └── experiment_check/         # Annotators' check of the controlled-experiment prompt variations
+├── results/
+│   └── error_analysis/           # error_patterns.csv + 3 charts (aggregate counts only, no patient data)
 ├── .gitignore
 └── README.md
 ```
@@ -67,6 +70,11 @@ access.
    table (`comparison_table.csv`).
 6. **`agreement.py`**: computes inter-rater agreement for the taxonomy
    annotation study (see `annotation/README.md`).
+7. **`error_analysis.py`**: qualitative error analysis. Reads only
+   `docs/comparison_table.csv` and `docs/experiment_summary.csv` (no patient
+   data) and writes `results/error_analysis/`: an error-patterns table and
+   three charts. Run from the repo root: `python3 scripts/error_analysis.py`
+   (needs `matplotlib`).
 
 ## Run history (what changed each time, and why)
 
@@ -129,6 +137,37 @@ the controlled experiments, to check that each variation tests its intended
 category. B2, B4 and B5 matched; the B3 variation read mainly as B5, and B1
 depended on the note's content. Details:
 `annotation/results/experiment_check/README.md`.
+
+## Qualitative error analysis (added 11/30)
+
+`scripts/error_analysis.py` groups the errors from all runs and experiments
+into 12 patterns. Each pattern has what was observed, the likely cause, a
+taxonomy code, and an evidence label: **tested** (a controlled run changed
+only that one thing), **observed** (a fact checked directly), or
+**suspected** (everything else). The result is 7 tested, 2 observed and
+3 suspected. Numbers come from the summary CSVs. Hand-checked facts are
+marked with their source.
+
+Main patterns:
+- **B5 conflicting answer rule is the largest effect.** Adding the
+  INSUFFICIENT INFORMATION line dropped 7B accuracy from 26/32 to 17/32
+  (abstained 11/32 → 23/32). The whole drop came from answerable questions.
+  It had little effect when the question states its rule (4/8 both ways).
+- **B4: right answer, unsupported evidence.** When asked to quote the
+  sentence that proves a No, the model kept the correct No in all 7 cases,
+  but in 6/7 it quoted a sentence that doesn't support it.
+- **Evidence-first anchors on one value.** On highest/lowest questions,
+  7B numeric correct was 5/8 direct vs 2/8 evidence-first.
+- **The model leans toward No.** On the 8 new Yes cases it scored 5/8
+  direct and 6/8 evidence-first. It followed a "No, right?" cue in 2/9
+  cases and a "Yes, right?" cue in 0/7.
+- **Model size matters for numeric questions.** With the same prompt,
+  3B got 0/8 direct and 7B got 5/8.
+- **Dataset issue.** Two LVEF reference answers break the question's own
+  capping rule.
+
+Outputs in `results/error_analysis/`: `error_patterns.csv` (full table),
+`b5_effect.png`, `runs_correct.png`, `changed_answers.png`.
 
 ## Contributors
 
